@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
     ChartbeatClient,
     ChartbeatError,
@@ -308,5 +308,25 @@ describe("shapes seen from the live API", () => {
         const answer = { referrers: { search: { "Google Search": 3 }, social: { Twitter: 2 } } };
         const { client } = clientWith(json(answer));
         expect(await client.referrers(creds, { byType: true })).toEqual(answer);
+    });
+});
+
+describe("default network and timer", () => {
+    afterEach(() => {
+        vi.unstubAllGlobals();
+        vi.useRealTimers();
+    });
+
+    it("uses the global fetch and a real timer when none are injected", async () => {
+        vi.useFakeTimers();
+        const stub = vi
+            .fn()
+            .mockResolvedValueOnce(json({}, 503))
+            .mockResolvedValueOnce(json({ pages: [] }));
+        vi.stubGlobal("fetch", stub);
+        const pending = new ChartbeatClient().topPages(creds, { limit: 1 });
+        await vi.runAllTimersAsync();
+        await pending;
+        expect(stub).toHaveBeenCalledTimes(2);
     });
 });
