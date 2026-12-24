@@ -1,0 +1,20 @@
+# Changelog
+
+All notable changes are recorded here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project follows
+[Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [0.1.0]
+
+First release.
+
+### Added
+
+- `chartbeat_top_pages`: the pages with the most concurrent visitors right now,
+  with traffic sources, platforms and top referrers.
+- `chartbeat_referrers`, `chartbeat_geo`, `chartbeat_summary` and
+  `chartbeat_quickstats` for the other real-time traffic endpoints.
+- A bundled skill that explains which tool to use and how to read the numbers.
+- The API key is sent in a header and is kept out of every error.

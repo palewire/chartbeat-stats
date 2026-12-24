@@ -1,0 +1,71 @@
+{
+  "id": "chartbeat-stats",
+  "name": "Chartbeat Stats",
+  "description": "Read live audience stats from Chartbeat: top pages, referrers, geography and totals.",
+  "version": "0.1.0",
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "apiKey": {
+        "type": "string",
+        "description": "Chartbeat API key. Prefer the CHARTBEAT_API_KEY environment variable."
+      },
+      "host": {
+        "type": "string",
+        "description": "Default Chartbeat site ID, such as example.com."
+      }
+    },
+    "additionalProperties": false
+  },
+  "activation": {
+    "onStartup": false
+  },
+  "skills": [
+    "./skills"
+  ],
+  "categories": [
+    "data-analytics"
+  ],
+  "recommendedPrompts": [
+    "What are the top stories on our site right now?",
+    "Where is our traffic coming from at the moment?",
+    "Which pages are doing best from social right now?"
+  ],
+  "uiHints": {
+    "apiKey": {
+      "label": "Chartbeat API key",
+      "help": "Prefer the CHARTBEAT_API_KEY environment variable. Needs access to all calls for your site.",
+      "sensitive": true
+    },
+    "host": {
+      "label": "Default site",
+      "help": "Chartbeat site ID, such as example.com."
+    }
+  },
+  "contracts": {
+    "tools": [
+      "chartbeat_top_pages",
+      "chartbeat_referrers",
+      "chartbeat_geo",
+      "chartbeat_summary",
+      "chartbeat_quickstats"
+    ]
+  },
+  "toolMetadata": {
+    "chartbeat_top_pages": {
+      "replaySafe": true
+    },
+    "chartbeat_referrers": {
+      "replaySafe": true
+    },
+    "chartbeat_geo": {
+      "replaySafe": true
+    },
+    "chartbeat_summary": {
+      "replaySafe": true
+    },
+    "chartbeat_quickstats": {
+      "replaySafe": true
+    }
+  }
+}

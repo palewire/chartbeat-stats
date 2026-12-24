@@ -1,0 +1,76 @@
+{
+  "name": "@palewire/chartbeat-stats",
+  "version": "0.1.0",
+  "description": "OpenClaw plugin and skill: read live audience stats from Chartbeat. Unofficial and read-only.",
+  "license": "MIT",
+  "author": {
+    "name": "Ben Welsh",
+    "url": "https://palewi.re"
+  },
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/palewire/chartbeat-stats.git"
+  },
+  "files": [
+    "dist",
+    "skills",
+    "assets",
+    "openclaw.plugin.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "plugin:build": "npm run build && openclaw plugins build --entry ./dist/index.js",
+    "plugin:check": "npm run build && openclaw plugins build --entry ./dist/index.js --check && openclaw plugins validate --entry ./dist/index.js",
+    "lint": "oxlint --deny-warnings src",
+    "format": "oxfmt src",
+    "format:check": "oxfmt --check src",
+    "test": "vitest run --config ./vitest.config.ts",
+    "coverage": "vitest run --coverage --config ./vitest.config.ts",
+    "check": "npm run lint && npm run format:check && npm run plugin:check && npm run coverage"
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.12.19"
+  },
+  "dependencies": {
+    "typebox": "^1.1.38"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^3.2.0",
+    "openclaw": "latest",
+    "oxfmt": "^0.74.0",
+    "oxlint": "^1.89.0",
+    "typescript": "7.0.2",
+    "vitest": "^3.2.0"
+  },
+  "openclaw": {
+    "extensions": [
+      "./dist/index.js"
+    ],
+    "compat": {
+      "pluginApi": ">=2026.12.19"
+    },
+    "build": {
+      "openclawVersion": "2026.12.19"
+    },
+    "install": {
+      "clawhubSpec": "clawhub:@palewire/chartbeat-stats",
+      "npmSpec": "@palewire/chartbeat-stats",
+      "defaultChoice": "clawhub",
+      "minHostVersion": ">=2026.12.19"
+    }
+  },
+  "homepage": "https://github.com/palewire/chartbeat-stats#readme",
+  "bugs": {
+    "url": "https://github.com/palewire/chartbeat-stats/issues"
+  },
+  "keywords": [
+    "openclaw",
+    "openclaw-plugin",
+    "chartbeat",
+    "analytics",
+    "journalism"
+  ]
+}
