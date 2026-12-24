@@ -40,7 +40,7 @@ Section fronts and the homepage appear in the list too. A page with `article` of
 ## Other tools
 
 - `chartbeat_referrers`: `limit`, `path` and `by_type` (break down by source type).
-- `chartbeat_geo`: `limit`.
+- `chartbeat_geo`: `limit`. The limit applies to each group (countries, regions, cities and metro codes), and Chartbeat can return a few more than you asked for.
 - `chartbeat_quickstats`: `path` and `section`. Returns live totals with concurrents, sources, platforms and loyalty. Histograms are removed.
 - `chartbeat_summary`: `keys` (field names separated by commas, as Chartbeat lists them) and `path`. Use it only if the user names fields. Histograms are removed. The keys in the answer do not always match the keys you asked for (asking for `domload` has returned a `domain` summary), so read what came back and say what it is.
 

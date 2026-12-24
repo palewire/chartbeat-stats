@@ -6,6 +6,14 @@ All notable changes are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.1.1]
+
+### Changed
+
+- The ClawHub listing description no longer starts with "OpenClaw plugin and skill:".
+- The minimum OpenClaw version is now 2026.12.18, the version the plugin was tested on. The 0.1.0 release asked for 2026.12.19 and would not install on 2026.12.18.
+- The skill explains how the geography `limit` works.
+
 ### Added
 
 - Each ClawHub release now also creates a GitHub release with the changelog entry and the published archive.
