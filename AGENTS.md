@@ -17,6 +17,11 @@ skill it bundles. Read this file before changing anything.
   kept by hand and survive a rebuild. Do not edit the rest. Run
   `npm run plugin:build` and commit the result.
 - `assets/icon.png` is Chartbeat's own site icon, used unchanged. Do not redraw it.
+- The minimum OpenClaw version is set by hand in `package.json`: `peerDependencies.openclaw`,
+  `openclaw.compat.pluginApi`, `openclaw.build.openclawVersion` and
+  `openclaw.install.minHostVersion`. `plugins build` keeps a floor that is already
+  there and never lowers it. Set it to the oldest OpenClaw you have actually run
+  the plugin on, and keep `devDependencies.openclaw` pinned to that version.
 - `scripts/pack-clawpack.sh` builds the archive that is published. Both CI and the
   release use it.
 
