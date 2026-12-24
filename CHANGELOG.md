@@ -6,6 +6,10 @@ All notable changes are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Each ClawHub release now also creates a GitHub release with the changelog entry and the published archive.
+
 ## [0.1.0]
 
 First release.
