@@ -2,7 +2,7 @@
   "id": "chartbeat-stats",
   "name": "Chartbeat Stats",
   "description": "Read live audience stats from Chartbeat: top pages, referrers, geography and totals.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "configSchema": {
     "type": "object",
     "properties": {

@@ -1,7 +1,7 @@
 {
   "name": "@palewire/chartbeat-stats",
-  "version": "0.1.0",
-  "description": "OpenClaw plugin and skill: read live audience stats from Chartbeat. Unofficial and read-only.",
+  "version": "0.1.1",
+  "description": "Read live audience stats from Chartbeat: top pages, referrers, geography and totals. Unofficial and read-only.",
   "license": "MIT",
   "author": {
     "name": "Ben Welsh",
