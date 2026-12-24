@@ -289,3 +289,24 @@ describe("failures never leak the key or look like nothing found", () => {
         await expect(client.topPages(creds, {}, controller.signal)).rejects.toThrow("cancelled");
     });
 });
+
+describe("shapes seen from the live API", () => {
+    it("keeps a referrer with an empty name", async () => {
+        const { client } = clientWith(json({ referrers: { "": 720, "Google Search": 300 } }));
+        expect(await client.referrers(creds, { limit: 2 })).toEqual({
+            referrers: { "": 720, "Google Search": 300 },
+        });
+    });
+
+    it("passes a summary through even when its keys differ from the request", async () => {
+        const answer = { domain: { type: "string", data: { "example.com": 10 } } };
+        const { client } = clientWith(json(answer));
+        expect(await client.summary(creds, { keys: "domload" })).toEqual(answer);
+    });
+
+    it("keeps referrers grouped by type", async () => {
+        const answer = { referrers: { search: { "Google Search": 3 }, social: { Twitter: 2 } } };
+        const { client } = clientWith(json(answer));
+        expect(await client.referrers(creds, { byType: true })).toEqual(answer);
+    });
+});

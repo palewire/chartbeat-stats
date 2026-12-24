@@ -18,3 +18,4 @@ First release.
   `chartbeat_quickstats` for the other real-time traffic endpoints.
 - A bundled skill that explains which tool to use and how to read the numbers.
 - The API key is sent in a header and is kept out of every error.
+- Checked against the live API: top pages, filters, referrers, geography, quick stats, summary and error handling.

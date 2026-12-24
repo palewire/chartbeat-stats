@@ -42,13 +42,14 @@ Section fronts and the homepage appear in the list too. A page with `article` of
 - `chartbeat_referrers`: `limit`, `path` and `by_type` (break down by source type).
 - `chartbeat_geo`: `limit`.
 - `chartbeat_quickstats`: `path` and `section`. Returns live totals with concurrents, sources, platforms and loyalty. Histograms are removed.
-- `chartbeat_summary`: `keys` (field names separated by commas, as Chartbeat lists them) and `path`. Use it only if the user names fields. Histograms are removed.
+- `chartbeat_summary`: `keys` (field names separated by commas, as Chartbeat lists them) and `path`. Use it only if the user names fields. Histograms are removed. The keys in the answer do not always match the keys you asked for (asking for `domload` has returned a `domain` summary), so read what came back and say what it is.
 
 ## Read the results correctly
 
 - The numbers are **concurrent visitors right now**, not page views or visits. Never call them views.
 - Data is real time and changes every few seconds. Say when you looked, and do not compare two lookups taken minutes apart as if they were the same moment.
 - `topReferrers` lists only the largest referrers, so a referrer's real total can be higher.
+- A referrer with an **empty name** can appear, often with a large count. Chartbeat does not say what it means. Report it as "unnamed referrer". Do not drop it, relabel it as direct traffic or guess.
 - An empty list means Chartbeat returned no pages. That can mean the site ID is wrong, the key does not cover this site, or the site is quiet. Say so rather than "no traffic".
 - A tool error is not zero. Report it as "not checked" and say why. A 401 or 403 means the key is wrong or does not cover the site.
 - Chartbeat allows about 200 requests a minute per site, and caches results for 3 seconds. Make one call per question and do not poll.
